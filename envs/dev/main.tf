@@ -23,7 +23,7 @@ module "eks" {
   subnet_ids             = module.network.private_subnet_ids
   kubernetes_version     = "1.30"
   endpoint_public_access = true # dev only — prod is private-only
-  desired_size           = 2
+  desired_size           = 3
   min_size               = 1
   max_size               = 4
   instance_types         = ["t3.medium"]
