@@ -41,3 +41,8 @@ kubectl get nodes
 ```
 
 If you get `error: You must be logged in to the server (Unauthorized)`, your IAM role isn't in the `aws-auth` configmap. Add it via the eks-management runbook (separate doc).
+
+### Cost notes
+
+- Dev nightly destroy/recreate is intentionally NOT automated; teams that want zero cost overnight should run `terraform destroy -var-file=dev.tfvars` at end of day. Cluster Autoscaler scales node count to `min_size=1` when idle.
+- The 3 NAT gateways are the largest fixed cost (~$96/mo). Consider single-AZ NAT in dev — file an ADR if you want to make that change.
