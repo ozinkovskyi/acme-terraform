@@ -1,0 +1,16 @@
+variable "env" { type = string }
+variable "vpc_id" { type = string }
+variable "subnet_ids" { type = list(string) }
+variable "allowed_security_groups" { type = list(string) }
+variable "instance_class" {
+  type    = string
+  default = "db.t4g.medium"
+}
+variable "allocated_storage" {
+  type    = number
+  default = 50
+}
+variable "max_allocated_storage" {
+  type    = number
+  default = 500
+}
